@@ -1,3 +1,5 @@
+use std::time::Instant;
+
 fn factorise(mut num: i64) -> Vec<i64> {
     let mut divider: i64 = 2;
     let mut factors: Vec<i64> = Vec::new();
@@ -24,8 +26,14 @@ fn factorise(mut num: i64) -> Vec<i64> {
 }
 
 fn main() {
-    let num = 600851475143;
+
+    let start = Instant::now();
+
+    let num = 6000851475641651143;
     let factors = factorise(num);
+
+    let elapsed = start.elapsed();
     
-    println!("{:?}", factors)
+    println!("{:?}", factors);
+    println!("{:?}", elapsed);
 }
